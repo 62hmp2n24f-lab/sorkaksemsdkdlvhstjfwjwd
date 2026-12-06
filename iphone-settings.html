@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<link rel="icon" type="image/jpeg" href="settings.jpg">
+<link rel="apple-touch-icon" href="settings.jpg">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>iPhone 설정</title>
+<style>
+:root{--bg:#f2f2f7;--card:rgba(255,255,255,.94);--text:#111;--muted:#8e8e93;--line:#e5e5ea;--blue:#007aff;--green:#34c759}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased}
+.phone{width:min(100%,430px);min-height:100vh;margin:auto;padding:env(safe-area-inset-top) 17px calc(34px + env(safe-area-inset-bottom));}
+.status{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:15px;font-weight:650;letter-spacing:-.3px}.status-right{display:flex;align-items:center;gap:7px;font-size:15px}.battery{background:var(--green);color:white;border-radius:5px;padding:1px 4px;font-size:13px}
+.nav{height:66px;display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:13px}.nav h1{font-size:21px;margin:0;font-weight:700}.back{position:absolute;left:0;top:8px;width:43px;height:43px;border:1px solid #d6d6dc;border-radius:50%;background:rgba(255,255,255,.8);font-size:31px;line-height:30px;font-weight:300;cursor:pointer;color:#111}.home-title{font-size:34px;font-weight:750;letter-spacing:-1.3px;margin:13px 0 19px}.search{height:42px;border-radius:11px;background:#e5e5ea;color:#8e8e93;padding:10px 13px;margin-bottom:22px;font-size:16px}
+.card{background:var(--card);border-radius:25px;padding:0 21px;margin:0 0 23px;overflow:hidden}.row{min-height:59px;display:flex;align-items:center;gap:12px;position:relative;font-size:16px;cursor:pointer}.row:not(:last-child):after{content:"";position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--line)}.row .name{flex:1;min-width:0}.value{color:var(--muted);font-size:15px;text-align:right}.chev{color:#c7c7cc;font-size:25px;font-weight:300;margin-left:1px}.section{font-size:14px;color:var(--muted);font-weight:650;margin:24px 0 9px 21px}.desc{color:var(--muted);font-size:13px;line-height:1.42;margin:-12px 21px 23px}.blue{color:var(--blue)}
+.toggle{appearance:none;border:0;width:55px;height:32px;border-radius:30px;background:#c7c7cc;position:relative;cursor:pointer;flex:none;transition:background .18s}.toggle:before{content:"";position:absolute;left:2px;top:2px;width:28px;height:28px;background:#fff;border-radius:50%;box-shadow:0 1px 2px #0002;transition:transform .18s}.toggle.on{background:var(--green)}.toggle.on:before{transform:translateX(23px)}.toggle:focus-visible,.row:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.profile{display:flex;align-items:center;gap:13px;padding:17px 0}.avatar{width:53px;height:53px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#b6d5ff,#3478df);color:#fff;font-size:25px}.profile strong{font-size:17px}.profile p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.intro {
+  padding: 19px 20px 18px;
+}.cell-icon {
+  width: 65px;
+  height: 65px;
+  border-radius: 19px;
+  background: linear-gradient(145deg, #42db70, #20b85a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  margin-bottom: 18px;
+}.cell-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 19px;
+}.intro h2{font-size:24px;margin:0 0 7px}.intro p{font-size:15px;line-height:1.5;color:var(--muted);margin:0 0 4px}.intro a{font-size:15px;color:var(--blue);text-decoration:none}
+.app-row{min-height:70px;gap:13px}.app-icon{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:white;font-size:17px;font-weight:700;flex:none;box-shadow:inset 0 0 0 1px #0000000a}.app-meta{display:flex;flex-direction:column;gap:3px;flex:1}.app-meta small{color:var(--muted);font-size:14px}.app-youtube{background:#ff1744}.app-x{background:#050505}.app-insta{background:linear-gradient(35deg,#ffb400,#ff0069,#853bff)}.app-photos{background:#fff;color:#ff4b88;border:1px solid #e5e5ea}.app-generic{background:#929299}.all-row{color:var(--text);font-size:16px;min-height:58px}.single{margin-bottom:20px}.subpage{display:none}.subpage.active{display:block}.home.active{display:block}.home{display:none}.page-heading{font-size:28px;font-weight:750;margin:12px 0 22px;letter-spacing:-.7px}.choice{padding:13px 0;min-height:55px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);font-size:16px;cursor:pointer}.choice:last-child{border-bottom:0}.choice.selected:after{content:'✓';color:var(--blue);font-weight:700}.hint{font-size:13px;color:var(--muted);line-height:1.45;margin:9px 20px 22px}.link-row{color:var(--blue);min-height:57px;display:flex;align-items:center;font-size:16px;cursor:pointer}.pill{background:#8e8e93;color:white;border-radius:4px;font-size:10px;padding:2px 4px;margin-right:5px}.number{font-variant-numeric:tabular-nums}
+@media(min-width:600px){body{padding:18px 0}.phone{border-radius:35px;min-height:calc(100vh - 36px);box-shadow:0 8px 45px #00000012;overflow:hidden}}
+.app-icon img {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  object-fit: cover;
+  display: block;
+}
+.status-image {
+  height: 24px;
+  width: auto;
+  display: block;
+}
+.status {
+  display: none;
+}
+</style>
+</head>
+<body>
+<main class="phone">
+  <div class="status"><span id="clock">00:24</span><span class="status-right"><img src="status-bar.jpg" class="status-image" alt="상태 표시"></span></div>
+  <section id="home" class="home active">
+    <div class="home-title">설정</div><div class="search">⌕　검색</div>
+    <div class="card"><div class="profile"><div class="avatar">소영</div><div style="flex:1"><strong>허소영</strong><p>Apple 계정, iCloud+ 등</p></div><span class="chev">›</span></div></div>
+    <div class="section">연결</div>
+    <div class="card">
+      <div class="row"><span class="app-icon" style="background:#f5a623"><span class="app-icon">
+  <img src="airplane.jpg" alt="에어플레인 모드">
+</span></span><span class="name">에어플레인 모드</span><button class="toggle" aria-label="에어플레인 모드"></button></div>
+      <div class="row" data-page="Wi-Fi"><span class="app-icon" style="background:#087cff"><span class="app-icon">
+  <img src="wifi.jpg" alt="Wi-Fi">
+</span></span><span class="name">Wi-Fi</span><span class="value">연결됨</span><span class="chev">›</span></div>
+      <div class="row" data-page="Bluetooth"><span class="app-icon" style="background:#087cff"><span class="app-icon">
+  <img src="bluetooth.jpg" alt="Bluetooth">
+</span></span><span class="name">Bluetooth</span><span class="value">켬</span><span class="chev">›</span></div>
+      <div class="row" data-page="셀룰러"><span class="app-icon" style="background:#34c759"><span class="app-icon">
+  <img src="cellular.jpg" alt="셀룰러">
+</span></span><span class="name">셀룰러</span><span class="chev">›</span></div>
+<div class="row" data-page="개인용 핫스팟">
+  <span class="app-icon" style="background:#34c759">
+    <img src="hotspot.jpg" alt="개인용 핫스팟">
+  </span>
+  <span class="name">개인용 핫스팟</span>
+  <span class="chev">›</span>
+</div>
+<div class="row" data-page="배터리">
+  <span class="app-icon" style="background:#34c759">
+    <img src="battery.jpg" alt="배터리">
+  </span>
+  <span class="name">배터리</span>
+  <span class="chev">›</span>
+</div>
+    </div>
+    <div class="section">설정</div>
+    <div class="card">
+      <div class="row" data-page="일반"><span class="app-icon" style="background:#8e8e93">
+  <img src="settings.jpg" alt="일반">
+</span><span class="name">일반</span><span class="chev">›</span></div>
+      <div class="row" data-page="알림"><span class="app-icon" style="background:#8e8e93">
+  <img src="notifications.jpg" alt="알림">
+</span><span class="name">알림</span><span class="chev">›</span></div>
+      <div class="row" data-page="사운드 및 햅틱"><span class="app-icon" style="background:#8e8e93">
+  <img src="sound.jpg" alt="사운드 및 햅틱">
+</span><span class="name">사운드 및 햅틱</span><span class="chev">›</span></div>
+      <div class="row" data-page="집중 모드"><span class="app-icon" style="background:#8e8e93">
+  <img src="focus.jpg" alt="집중 모드">
+</span><span class="name">집중 모드</span><span class="chev">›</span></div>
+      <div class="row" data-page="스크린 타임"><span class="app-icon" style="background:#8e8e93">
+  <img src="screentime.jpg" alt="스크린 타임">
+</span><span class="name">스크린 타임</span><span class="chev">›</span></div>
+    
+    </div>
+  </section>
+
+  <section id="detail" class="subpage">
+    <header class="nav"><button class="back" onclick="goBack()" aria-label="뒤로">‹</button><h1 id="pageTitle">셀룰러</h1></header>
+    <div id="pageContent"></div>
+  </section>
+</main>
+<script>
+const home=document.getElementById('home'),detail=document.getElementById('detail'),title=document.getElementById('pageTitle'),content=document.getElementById('pageContent');
+let pageStack=[];
+function updateClock(){const d=new Date();document.getElementById('clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}updateClock();setInterval(updateClock,30000);
+document.addEventListener('click',e=>{const t=e.target.closest('.toggle');if(t){e.stopPropagation();t.classList.toggle('on');t.setAttribute('aria-checked',t.classList.contains('on'));return}const r=e.target.closest('[data-page]');if(r)openPage(r.dataset.page)});
+function toggle(on=true,label='설정'){return `<button class="toggle ${on?'on':''}" role="switch" aria-checked="${on}" aria-label="${label}"></button>`}
+function row(name,value='',opts={}){const {switchOn=null,page='',sub='',icon='',link=false}=opts;return `<div class="row ${opts.className||''}" ${page?`data-page="${page}"`:''}>${icon?`<span class="app-icon ${opts.iconClass||''}">${icon}</span>`:''}<span class="name">${name}${sub?`<small style="display:block;color:var(--muted);font-size:13px;margin-top:2px">${sub}</small>`:''}</span>${switchOn!==null?toggle(switchOn,name):value?`<span class="value">${value}</span>`:''}${page?'<span class="chev">›</span>':''}</div>`}
+function card(inner,extra=''){return `<div class="card ${extra}">${inner}</div>`}function heading(s){return `<div class="section">${s}</div>`}function desc(s){return `<p class="desc">${s}</p>`}
+function cellular(){return `
+  <div class="card intro"><div class="cell-icon">
+  <img src="cellular.jpg" alt="셀룰러">
+</div><h2>셀룰러</h2><p>데이터 사용량을 확인하고, 데이터 제한을 설정하며,</p>
+  <p>eSIM 및 Wi-Fi 통화 등의 이동통신사 설정을 관리합니다.</p><a href="#" onclick="event.preventDefault();alert('셀룰러 설정에 관한 안내입니다.')">더 알아보기...</a></div>
+  ${card(row('셀룰러 데이터','메인',{page:'셀룰러 데이터 선택'})+row('개인용 핫스팟','켬',{page:'개인용 핫스팟'}))}
+  ${desc('이메일, 웹 브라우징, 푸시 알림 등을 포함하여 모든 데이터를 Wi-Fi만 사용하도록 제한하려면, 셀룰러 데이터를 끄십시오.')}
+  ${card(row('기본 음성 회선','메인',{page:'기본 음성 회선'}))}
+  ${heading('SIMs')}
+  ${card(row('<span><span class="pill">메인</span>메인</span>','켬',{page:'LG U+',sub:'+82 10-8021-7669'})+row('‘여행용’(으)로 사용함','끔',{page:'여행용',sub:'전화번호 없음'})+`<div class="link-row" onclick="alert('eSIM 추가 화면은 데모입니다.')">eSIM 추가</div>`)}
+  ${heading('‘메인’의 셀룰러 데이터')}
+  ${card(appRow('YouTube','613GB','▶','app-youtube',true)+appRow('X','404GB','𝕏','app-x',true)+appRow('Instagram','349GB','◎','app-insta',true)+appRow('사진','229GB','✿','app-photos',true)+appRow('제거된 앱','131GB','A','app-generic',null)+`<div class="row all-row" data-page="모든 앱 보기"><span class="name">모두 보기</span><span class="chev">›</span></div>`)}
+  ${card(row('iCloud Drive','',{switchOn:true}),'single')}${desc('Wi-Fi에 연결되지 않은 경우, 셀룰러 네트워크를 사용하여 문서 및 데이터를 전송합니다.')}
+  ${card(row('iCloud 백업','',{switchOn:true}),'single')}${desc('Wi-Fi에 연결되지 않은 경우, 사용자의 셀룰러 네트워크를 사용하여 자동으로 iCloud에 백업합니다. 이 옵션은 사용자의 셀룰러 데이터 요금제의 한도를 초과할 수 있습니다.')}
+  ${heading('셀룰러 데이터 사용량')}
+  ${card(row('데이터 사용량 추적','',{switchOn:true})+`<div class="link-row" onclick="alert('셀룰러 데이터 사용량이 재설정되었습니다.')">사용량 재설정</div>`)}
+  ${desc('iPhone이 전체 데이터 사용량 및 앱별 데이터 사용량을 파악할 수 있습니다.<br><br>최근 재설정: 2026. 11. 26. 00:24')}
+`}
+function appRow(name,usage,icon,cls,on){return `<div class="row app-row"> <span class="app-icon ${cls}">${icon}</span><span class="app-meta"><span>${name}</span><small>${usage}</small></span>${on===null?`<span class="value">${usage}</span>`:toggle(on,name)}</div>`}
+function carrier(){return `
+ ${card(row('셀룰러 요금제 레이블','메인',{page:'셀룰러 요금제 레이블'})+row('이 회선 켜기','',{switchOn:true}))}
+ ${heading('LG U+')}
+ ${card(row('네트워크 선택','LG U+',{page:'네트워크 선택'})+row('나의 전화번호','+82 10-8021-7669')+row('다른 기기에서의 통화','근처에 있을 때',{page:'다른 기기에서의 통화'})+row('음성 및 데이터','5G 자동',{page:'음성 및 데이터'})+row('데이터 모드','표준',{page:'데이터 모드'}))}
+ ${card(row('IP 주소 추적 제한','',{switchOn:true}))}${desc('Mail 및 Safari에서 알려진 트래커로부터 사용자의 IP 주소를 가려서 IP 주소 추적을 제한합니다.')}
+ ${card(row('데이터 로밍','',{switchOn:false})+row('이동통신사 서비스','',{page:'이동통신사 서비스'})+row('SIM PIN','',{page:'SIM PIN'})+`<div class="link-row" onclick="alert('eSIM 전환은 데모 화면입니다.')">eSIM으로 전환</div>`)}
+`}
+function optionsPage(name){let opts={
+'음성 및 데이터':['5G 자동','5G 켬','LTE'],'데이터 모드':['표준','저데이터 모드','5G에서 더 많은 데이터 허용'],'네트워크 선택':['자동','LG U+'],'다른 기기에서의 통화':['끔','근처에 있을 때','모든 기기'],'셀룰러 데이터 선택':['메인','여행용'],'기본 음성 회선':['메인','여행용'],'셀룰러 요금제 레이블':['메인','여행용']};
+if(opts[name])return `${heading(name)}${card(opts[name].map((v,i)=>`<div class="choice ${i===0?'selected':''}" onclick="selectChoice(this)">${v}</div>`).join(''))}`;
+if(name==='모든 앱 보기')return `${heading('앱별 셀룰러 데이터')}${card(['YouTube|613GB|▶|app-youtube','X|404GB|𝕏|app-x','Instagram|349GB|◎|app-insta','사진|229GB|✿|app-photos','지도|18GB|⌖|app-generic','Safari|12GB|◉|app-generic','음악|8GB|♫|app-generic','App Store|3GB|A|app-generic'].map(s=>{let [n,u,i,c]=s.split('|');return appRow(n,u,i,c,true)}).join(''))}`;
+if(name==='Wi-Fi')return `${card(row('Wi-Fi','',{switchOn:true})+row('My Home Wi-Fi','✓',{page:'네트워크 세부사항'})+row('iPhone Hotspot','',{page:'네트워크 세부사항'})+row('Guest Network','',{page:'네트워크 세부사항'}))}${desc('알려진 네트워크에는 자동으로 연결됩니다.')}`;
+if(name==='Bluetooth')return `${card(row('Bluetooth','',{switchOn:true})+row('내 기기','연결됨')+row('기타 기기','검색 중...'))}`;
+if(name==='개인용 핫스팟')return `${card(row('다른 사람의 연결 허용','',{switchOn:true})+row('Wi-Fi 암호','••••••••',{page:'Wi-Fi 암호'})+row('최대 호환성','',{switchOn:false}))}`;
+if(name==='SIM PIN')return `${card(row('SIM PIN','',{switchOn:false})+row('PIN 변경','',{page:'PIN 변경'}))}${desc('SIM PIN을 사용하면 SIM 카드를 잠글 수 있습니다.')}`;
+if(name==='이동통신사 서비스')return `${card(row('서비스 안내','',{page:'서비스 안내'})+row('고객센터','114'))}`;
+return `${card(row(name,'',{switchOn:true}))}${desc('이 항목은 웹 데모용 설정입니다. 실제 iPhone 또는 이동통신사 설정에는 영향을 주지 않습니다.')}`;
+}
+function selectChoice(el){el.parentElement.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));el.classList.add('selected')}
+function openPage(name){pageStack.push(detail.classList.contains('active')?title.textContent:'설정');home.classList.remove('active');detail.classList.add('active');title.textContent=name;content.innerHTML=name==='셀룰러'?cellular():name==='LG U+'?carrier():optionsPage(name);window.scrollTo(0,0)}
+function goBack(){if(pageStack.length){const prev=pageStack.pop();if(prev==='설정'){goHome();return}title.textContent=prev;content.innerHTML=prev==='셀룰러'?cellular():prev==='LG U+'?carrier():optionsPage(prev)}else goHome();window.scrollTo(0,0)}
+function goHome(){pageStack=[];detail.classList.remove('active');home.classList.add('active');window.scrollTo(0,0)}
+</script>
+</body>
+</html>
